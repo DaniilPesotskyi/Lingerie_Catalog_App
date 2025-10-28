@@ -25,6 +25,26 @@ import {
 
 import {ExpandableContent} from "@/components";
 
+function reorder(designs: string[], activeDesigns: string[]) : string[]{
+    const activeSet = new Set(activeDesigns);
+    const seen = new Set<string>();
+    const front: string[] = [];
+    const rest: string[] = [];
+
+    for (let design of designs) {
+        design = design.trim()
+    if (activeSet.has(design)) {
+        if (!seen.has(design)) {
+        front.push(design);
+        seen.add(design);
+        }
+    } else {
+        rest.push(design);
+    }
+    }
+    return  [...front, ...rest];
+}
+
 interface IProductCardProps {
     item: IProductPreview
 }
@@ -33,14 +53,15 @@ const ProductCard: FC<IProductCardProps> = ({item}) => {
     const [searchParams] = useSearchParams()
     const {hasAccess} = useUser()
 
-    const name = item.name.replace(/\s*\(.*?\)\s*/g, '')
+    //const name = item.name.replace(/\s*\(.*?\)\s*/g, '')
 
     const wholePrice = item.price && item.discount ? getDiscountPrice(item.price, item.discount) : item.price
     const dropPrice = item.price_d && item.discount ? getDiscountPrice(item.price_d, item.discount) : item.price_d
     const retailPrice = item.price_r
 
-    const designs = item.design?.split(',').filter((item) => item !== ' ' && item !== '') || []
+    let designs = item.design?.split(',').filter((item) => item !== ' ' && item !== '') || [];
     const activeDesigns = searchParams.getAll('designs')
+    designs = reorder(designs, activeDesigns);
 
     const hasDiscount = Boolean(item.discount)
 
@@ -55,12 +76,10 @@ const ProductCard: FC<IProductCardProps> = ({item}) => {
                     </NoImageStub>
                 )}
                 <div>
-                    <StyledTitle>{name} {item.brand}</StyledTitle>
-                    {hasAccess && (
-                        <StyledArticle>
-                            {item.article}
-                        </StyledArticle>
-                    )}
+                    <StyledArticle>{item.article}</StyledArticle>
+                    <StyledTitle>
+                        {item.brand} | {item.category}
+                    </StyledTitle>
                     <StyledColorsList>
                         {item.colors.map((color) => (
                             <StyledColorItem style={{background: getColorBackground(color)}} key={color}/>

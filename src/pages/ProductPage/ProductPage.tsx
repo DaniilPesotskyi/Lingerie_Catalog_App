@@ -27,8 +27,10 @@ import {
     StyledTitle
 } from "./styles.ts";
 import {RemainsFiltersProvider} from "@/context/RemainsFilterContext.tsx";
+import {useUser} from "@/context/UserContext.tsx";
 
 const ProductPage = () => {
+    const {hasAccess} = useUser()
     const {id} = useParams();
     const [searchParams] = useSearchParams()
     const navigate = useNavigate();
@@ -125,7 +127,7 @@ const ProductPage = () => {
             <StyledMaterial>{product.materials}</StyledMaterial>
 
             <StyledSubTitle>Ціни</StyledSubTitle>
-            <StyledPrices>
+            {hasAccess && (<StyledPrices>
                 <StyledPriceItem>
                     <StyledPriceLabel>ОПТ</StyledPriceLabel>
                     <StyledPriceValue discount={hasDiscount}>{wholePrice} грн</StyledPriceValue>
@@ -145,7 +147,7 @@ const ProductPage = () => {
                     <StyledPriceValue>{retailPrice} грн</StyledPriceValue>
                 </StyledPriceItem>
             </StyledPrices>
-
+            )}
             <StyledActions>
                 <Button variant={'outlined'} onClick={handleCopy}>
                     <LinkIcon/>

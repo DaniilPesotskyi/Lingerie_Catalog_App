@@ -34,17 +34,20 @@ export const NoImageStub = styled.div`
     height: 75px;
 `
 
-export const StyledTitle = styled.h3`
-    font-size: 18px;
-    font-weight: 500;
-    margin-bottom: 3px;
+export const StyledTitle = styled.p`
+    margin-bottom: 15px;
+    font-size: 14px;
+    line-height: 90%;
+    color: var(--secondary-text-color);
 `
 
-export const StyledArticle = styled.p`
-    margin-bottom: 6px;
+export const StyledArticle = styled.h3`
+    font-size: 19px;
+    font-weight: 500;
 
-    font-size: 16px;
-    color: var(--secondary-text-color);
+    @media screen and (min-width: 1200px) {
+        font-size: 22px;
+    }
 `
 
 export const StyledColorsList = styled.ul`
