@@ -127,7 +127,8 @@ const Options: FC<IOptionsProps> = ({filter, onClose, options}) => {
     }, [filters, filter]);
 
     const optionsToRender = () => {
-        return  reorderArray(allOptions.filter(item => item.toLowerCase().includes(searchQuery.toLowerCase())), availableOptions, filter !== 'designs' && filter !== 'sizes');
+        return  reorderArray(allOptions.filter(item => item.toLowerCase().includes(searchQuery.toLowerCase())), 
+                availableOptions, filter !== 'designs' && filter !== 'sizes', true);
     }
 
     if (isLoading) {
