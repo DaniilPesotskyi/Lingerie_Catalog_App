@@ -43,7 +43,7 @@ const ProductCard: FC<IProductCardProps> = ({item}) => {
 
     let designs = item.design?.split(',').filter((item) => item !== ' ' && item !== '') || [];
     const activeDesigns = searchParams.getAll('designs')
-    designs = reorderArray(designs, activeDesigns);
+    designs = reorderArray(designs, activeDesigns, false);
 
     const hasDiscount = Boolean(item.discount)
 
