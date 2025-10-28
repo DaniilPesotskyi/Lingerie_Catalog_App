@@ -23,27 +23,9 @@ import {
     StyledPriceValue, NoImageStub, designsListStyles, StyledDesignItem, StyledBeforePriceValue
 } from "./styles.ts";
 
+import {reorderArray} from "@/utils";
+
 import {ExpandableContent} from "@/components";
-
-function reorder(designs: string[], activeDesigns: string[]) : string[]{
-    const activeSet = new Set(activeDesigns);
-    const seen = new Set<string>();
-    const front: string[] = [];
-    const rest: string[] = [];
-
-    for (let design of designs) {
-        design = design.trim()
-    if (activeSet.has(design)) {
-        if (!seen.has(design)) {
-        front.push(design);
-        seen.add(design);
-        }
-    } else {
-        rest.push(design);
-    }
-    }
-    return  [...front, ...rest];
-}
 
 interface IProductCardProps {
     item: IProductPreview
@@ -61,7 +43,7 @@ const ProductCard: FC<IProductCardProps> = ({item}) => {
 
     let designs = item.design?.split(',').filter((item) => item !== ' ' && item !== '') || [];
     const activeDesigns = searchParams.getAll('designs')
-    designs = reorder(designs, activeDesigns);
+    designs = reorderArray(designs, activeDesigns);
 
     const hasDiscount = Boolean(item.discount)
 
