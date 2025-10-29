@@ -23,6 +23,8 @@ import {
     StyledPriceValue, NoImageStub, designsListStyles, StyledDesignItem, StyledBeforePriceValue
 } from "./styles.ts";
 
+import {reorderArray} from "@/utils";
+
 import {ExpandableContent} from "@/components";
 
 interface IProductCardProps {
@@ -33,14 +35,15 @@ const ProductCard: FC<IProductCardProps> = ({item}) => {
     const [searchParams] = useSearchParams()
     const {hasAccess} = useUser()
 
-    const name = item.name.replace(/\s*\(.*?\)\s*/g, '')
+    //const name = item.name.replace(/\s*\(.*?\)\s*/g, '')
 
     const wholePrice = item.price && item.discount ? getDiscountPrice(item.price, item.discount) : item.price
     const dropPrice = item.price_d && item.discount ? getDiscountPrice(item.price_d, item.discount) : item.price_d
     const retailPrice = item.price_r
 
-    const designs = item.design?.split(',').filter((item) => item !== ' ' && item !== '') || []
+    let designs = item.design?.split(',').filter((item) => item !== ' ' && item !== '') || [];
     const activeDesigns = searchParams.getAll('designs')
+    designs = reorderArray(designs, activeDesigns, false, false);
 
     const hasDiscount = Boolean(item.discount)
 
@@ -55,12 +58,10 @@ const ProductCard: FC<IProductCardProps> = ({item}) => {
                     </NoImageStub>
                 )}
                 <div>
-                    <StyledTitle>{name} {item.brand}</StyledTitle>
-                    {hasAccess && (
-                        <StyledArticle>
-                            {item.article}
-                        </StyledArticle>
-                    )}
+                    <StyledArticle>{item.article}</StyledArticle>
+                    <StyledTitle>
+                        {item.brand} | {item.category}
+                    </StyledTitle>
                     <StyledColorsList>
                         {item.colors.map((color) => (
                             <StyledColorItem style={{background: getColorBackground(color)}} key={color}/>

@@ -20,6 +20,8 @@ import {
     StyledOptionTitle
 } from "./styles.ts";
 
+import {reorderArray} from "@/utils";
+
 interface IOptionsProps {
     filter: keyof FiltersToRenderType
     options: IArticleItem[] | IFilterItem[] | IDesignItem[]
@@ -125,11 +127,8 @@ const Options: FC<IOptionsProps> = ({filter, onClose, options}) => {
     }, [filters, filter]);
 
     const optionsToRender = () => {
-        return [...allOptions]
-            .filter(item => item.toLowerCase().includes(searchQuery.toLowerCase()))
-            .sort((a) =>
-                availableOptions.includes(a) ? -1 : 1
-            );
+        return  reorderArray(allOptions.filter(item => item.toLowerCase().includes(searchQuery.toLowerCase())), 
+                availableOptions, filter !== 'designs' && filter !== 'sizes', true);
     }
 
     if (isLoading) {

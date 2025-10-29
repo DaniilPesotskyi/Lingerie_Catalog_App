@@ -4,6 +4,7 @@ export const StyledProductsList = styled.ul`
     display: flex;
     flex-direction: column;
     gap: 10px;
+    padding-top:80px;
 `
 
 export const StyledLastElement = styled.div`

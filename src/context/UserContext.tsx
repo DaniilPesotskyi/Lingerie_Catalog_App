@@ -1,6 +1,7 @@
 import {createContext, type FC, type ReactNode, useCallback, useContext, useEffect, useState} from "react";
 
 import { telegramService } from "@/services";
+import useTelegram from '@/hooks/useTelegram';
 
 interface IUserContext {
     user: { id: number },
@@ -15,8 +16,7 @@ interface IUserProviderProps {
 const UserContext = createContext<IUserContext | undefined>(undefined)
 
 export const UserContextProvider: FC<IUserProviderProps> = ({children}) => {
-    const user = {id: 397318419}
-
+    const {user} = useTelegram();
     const [hasAccess, setHasAccess] = useState(false)
     const [isLoading, setIsLoading] = useState(true)
 
