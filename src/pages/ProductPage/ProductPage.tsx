@@ -126,27 +126,30 @@ const ProductPage = () => {
             <StyledSubTitle>Матеріал</StyledSubTitle>
             <StyledMaterial>{product.materials}</StyledMaterial>
 
-            <StyledSubTitle>Ціни</StyledSubTitle>
-            {hasAccess && (<StyledPrices>
-                <StyledPriceItem>
-                    <StyledPriceLabel>ОПТ</StyledPriceLabel>
-                    <StyledPriceValue discount={hasDiscount}>{wholePrice} грн</StyledPriceValue>
-                    {hasDiscount && (
-                        <StyledPriceBeforeValue>{product.price}</StyledPriceBeforeValue>
-                    )}
-                </StyledPriceItem>
-                <StyledPriceItem>
-                    <StyledPriceLabel>ДРОП</StyledPriceLabel>
-                    <StyledPriceValue discount={hasDiscount}>{dropPrice} грн</StyledPriceValue>
-                    {hasDiscount && (
-                        <StyledPriceBeforeValue>{product.price_d}</StyledPriceBeforeValue>
-                    )}
-                </StyledPriceItem>
-                <StyledPriceItem>
-                    <StyledPriceLabel>РОЗДРІБ</StyledPriceLabel>
-                    <StyledPriceValue>{retailPrice} грн</StyledPriceValue>
-                </StyledPriceItem>
-            </StyledPrices>
+            {hasAccess && (
+            <>
+                <StyledSubTitle>Ціни</StyledSubTitle>
+                    <StyledPrices>
+                    <StyledPriceItem>
+                        <StyledPriceLabel>ОПТ</StyledPriceLabel>
+                        <StyledPriceValue discount={hasDiscount}>{wholePrice} грн</StyledPriceValue>
+                        {hasDiscount && (
+                            <StyledPriceBeforeValue>{product.price}</StyledPriceBeforeValue>
+                        )}
+                    </StyledPriceItem>
+                    <StyledPriceItem>
+                        <StyledPriceLabel>ДРОП</StyledPriceLabel>
+                        <StyledPriceValue discount={hasDiscount}>{dropPrice} грн</StyledPriceValue>
+                        {hasDiscount && (
+                            <StyledPriceBeforeValue>{product.price_d}</StyledPriceBeforeValue>
+                        )}
+                    </StyledPriceItem>
+                    <StyledPriceItem>
+                        <StyledPriceLabel>РОЗДРІБ</StyledPriceLabel>
+                        <StyledPriceValue>{retailPrice} грн</StyledPriceValue>
+                    </StyledPriceItem>
+                </StyledPrices>
+            </>
             )}
             <StyledActions>
                 <Button variant={'outlined'} onClick={handleCopy}>
