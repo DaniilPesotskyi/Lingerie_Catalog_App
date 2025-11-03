@@ -3,7 +3,7 @@ import type { IFilters } from '@/types/filters';
 
 export class FiltersService extends BaseService {
   constructor() {
-    super(import.meta.env.VITE_API_URL);
+    super(import.meta.env.VITE_API_URL + '/api/v1');
   }
 
   async getFilters(params?: string): Promise<IFilters> {
