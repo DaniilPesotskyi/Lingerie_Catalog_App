@@ -21,7 +21,7 @@ const reorderArray = (arr: string[], findArr: string[] | undefined, sort: boolea
         rest = rest.sort();
     }
 
-    if (invertPos){
+    if (!invertPos){
         return [...rest, ... front];
     }
 
