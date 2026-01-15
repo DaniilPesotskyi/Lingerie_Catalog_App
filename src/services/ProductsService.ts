@@ -3,7 +3,7 @@ import type { IProductPreview, IProductExtended, IProductContent } from '@/types
 
 export class ProductsService extends BaseService {
   constructor() {
-    super(import.meta.env.VITE_API_URL);
+    super(import.meta.env.VITE_API_URL + '/api/v1');
   }
 
   async getProducts(params: string): Promise<IProductPreview[]> {
